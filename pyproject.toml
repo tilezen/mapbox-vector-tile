@@ -13,7 +13,6 @@ exclude = [
     "**/*.wkt",
 ]
 classifiers = [
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -34,7 +33,7 @@ requires = ["poetry_core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry.dependencies]
-python = "^3.9"
+python = "^3.10"
 protobuf = ">=6.31.1,<8"
 shapely = "^2.0.0"
 pyclipper = "^1.3.0"
