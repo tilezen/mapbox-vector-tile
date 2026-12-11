@@ -1,6 +1,7 @@
-## Version 2.2.1.dev1
+## Version 2.3.0
 
-_In development_
+- Widen protobuf dependency allow version 7
+- Drop support for python 3.9 and add support for python 3.13 and 3.14
 
 ## Version 2.2.0
 
