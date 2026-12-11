@@ -88,11 +88,11 @@ def encode(layers, per_layer_options=None, default_options=None, **kwargs):
     if isinstance(layers, list):
         for layer in layers:
             layer_name = layer["name"]
-            layer_options = per_layer_options.get(layer_name, None)
+            layer_options = per_layer_options.get(layer_name)
             vector_tile.add_layer(features=layer["features"], name=layer_name, options=layer_options)
     else:
         layer_name = layers["name"]
-        layer_options = per_layer_options.get(layer_name, None)
+        layer_options = per_layer_options.get(layer_name)
         vector_tile.add_layer(features=layers["features"], name=layer_name, options=layer_options)
 
     return vector_tile.tile.SerializeToString()

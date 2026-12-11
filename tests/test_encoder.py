@@ -1082,7 +1082,7 @@ class TransformerTestCase(unittest.TestCase):
         layer = decoded[layer_name]
         features = layer["features"]
         self.assertEqual(nb_features, len(features))
-        for source_feature, destination_feature in zip(source["features"], features):
+        for source_feature, destination_feature in zip(source["features"], features, strict=True):
             self.assertEqual(source_feature["properties"], destination_feature["properties"])
             source_geometry = loads(source_feature["geometry"])
             destination_geometry = shape(destination_feature["geometry"])
