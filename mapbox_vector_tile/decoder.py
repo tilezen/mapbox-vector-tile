@@ -34,7 +34,7 @@ class TileData:
                 tags = feature.tags
                 props = {}
                 assert len(tags) % 2 == 0, "Unexpected number of tags"
-                for key_idx, val_idx in zip(tags[::2], tags[1::2]):
+                for key_idx, val_idx in zip(tags[::2], tags[1::2], strict=True):
                     key = keys[key_idx]
                     val = vals[val_idx]
                     value = self.parse_value(val)

@@ -19,7 +19,7 @@ class StringTableOptimiser:
 
     def add_tags(self, feature_tags):
         itr = iter(feature_tags)
-        for k, v in zip(itr, itr):
+        for k, v in zip(itr, itr, strict=False):
             self.key_counts[k] = self.key_counts.get(k, 0) + 1
             self.val_counts[v] = self.val_counts.get(v, 0) + 1
 
