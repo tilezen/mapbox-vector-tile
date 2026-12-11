@@ -1,3 +1,7 @@
+## Version 2.3.1.dev1
+
+_In development_
+
 ## Version 2.3.0
 
 - Widen protobuf dependency allow version 7
