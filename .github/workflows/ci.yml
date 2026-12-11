@@ -34,6 +34,11 @@ jobs:
           poetry env use "${{ matrix.python-version }}"
           poetry install --all-extras
 
+      - name: Ruff check
+        run: |
+          poetry env use "${{ matrix.python-version }}"
+          poetry run ruff check .
+
       - name: Run tox targets for ${{ matrix.python-version }}
         run: |
           poetry run tox -f py$(echo ${{ matrix.python-version }} | tr -d .)
