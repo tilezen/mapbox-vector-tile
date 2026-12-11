@@ -13,10 +13,11 @@ exclude = [
     "**/*.wkt",
 ]
 classifiers = [
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 include = [
     "mapbox_vector_tile/Mapbox/*.proto",
@@ -32,8 +33,8 @@ requires = ["poetry_core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry.dependencies]
-python = "^3.9"
-protobuf = "^6.31.1"
+python = "^3.10"
+protobuf = ">=6.31.1,<8"
 shapely = "^2.0.0"
 pyclipper = "^1.3.0"
 pyproj = { version = "^3.4.1", optional = true }
@@ -44,6 +45,7 @@ proj = ["pyproj"]
 [tool.poetry.group.test.dependencies]
 tox = "^4.0.16"
 coverage = { version = "^7.0.0", extras = ["toml"] }
+pytest = {version = "^9.2.0", python = ">=3.10"}
 
 [tool.ruff]
 line-length = 120
