@@ -37,7 +37,6 @@ class VectorTile:
         self.val_idx = 0
         self.seen_keys_idx = {}
         self.seen_values_idx = {}
-        self.seen_values_bool_idx = {}
         self.seen_layer_names = set()
 
     def add_layer(self, name, features, options=None):
@@ -56,7 +55,6 @@ class VectorTile:
         self.val_idx = 0
         self.seen_keys_idx = {}
         self.seen_values_idx = {}
-        self.seen_values_bool_idx = {}
 
         for feature in features:
             # skip missing or empty geometries
@@ -248,9 +246,10 @@ class VectorTile:
 
                 feature.tags.append(self.seen_keys_idx[k])
 
-                values_idx = self.seen_values_bool_idx if isinstance(v, bool) else self.seen_values_idx
-                if v not in values_idx:
-                    values_idx[v] = self.val_idx
+                # True, 1 and 1.0 compare equal but use different protobuf fields.
+                value_key = (type(v), v)
+                if value_key not in self.seen_values_idx:
+                    self.seen_values_idx[value_key] = self.val_idx
                     self.val_idx += 1
 
                     val = layer.values.add()
@@ -263,4 +262,4 @@ class VectorTile:
                     elif isinstance(v, float):
                         val.double_value = v
 
-                feature.tags.append(values_idx[v])
+                feature.tags.append(self.seen_values_idx[value_key])

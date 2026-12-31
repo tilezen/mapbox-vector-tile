@@ -423,6 +423,17 @@ class TestDifferentGeomFormats(BaseTestCase):
         features = result["foo"]["features"]
         self.assertEqual(0, len(features))
 
+    def test_equal_numeric_properties_keep_their_types_across_features(self):
+        for first, second in [(1, 1.0), (1.0, 1)]:
+            with self.subTest(first_type=type(first)):
+                features = [{"geometry": "POINT(0 0)", "properties": {"value": value}} for value in (first, second)]
+                tile = encode({"name": "layer", "features": features})
+                decoded = decode(tile)["layer"]["features"]
+                for feature, expected in zip(decoded, (first, second), strict=True):
+                    actual = feature["properties"]["value"]
+                    self.assertEqual(actual, expected)
+                    self.assertIs(type(actual), type(expected))
+
     def test_encode_1_true_values(self):
         geometry = "POINT(0 0)"
         properties = {
